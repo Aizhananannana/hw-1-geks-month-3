@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="district">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Викторина — Панем</title>
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Викторина</h1>
+        <p>Проверьте знание Панема или узнайте, к какому дистрикту вы ближе.</p>
+      </div>
+    </div>
+
+    <div class="wrap quiz">
+      <ul class="chips quiz__modes" aria-label="Режим викторины">
+        <li><button class="chip" type="button" data-mode="knowledge" aria-pressed="true">Знание сюжета</button></li>
+        <li><button class="chip" type="button" data-mode="district" aria-pressed="false">Какой я дистрикт</button></li>
+      </ul>
+
+      <form id="quizForm">
+        <div class="quiz__progress">
+          <span id="progressText">Вопрос 1 из 5</span>
+          <progress id="progress" value="1" max="5">1 из 5</progress>
+        </div>
+
+        <fieldset class="question">
+          <legend id="questionText">Какой дистрикт добывает уголь?</legend>
+          <div class="options" id="options">
+            <label class="option"><input type="radio" name="answer" value="0"><span>Дистрикт 4</span></label>
+            <label class="option"><input type="radio" name="answer" value="1"><span>Дистрикт 7</span></label>
+            <label class="option"><input type="radio" name="answer" value="2"><span>Дистрикт 11</span></label>
+            <label class="option"><input type="radio" name="answer" value="3"><span>Дистрикт 12</span></label>
+          </div>
+        </fieldset>
+
+        <div class="quiz__nav">
+          <button class="btn btn--ghost" type="button" id="prevBtn" disabled>Назад</button>
+          <button class="btn" type="submit" id="nextBtn">Дальше</button>
+        </div>
+      </form>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <p class="result__score" id="resultScore">4 из 5</p>
+        <h2 id="resultTitle">Отличный результат</h2>
+        <p id="resultText">Вы хорошо знаете страну. Можно пройти ещё раз или заглянуть на страницу дистриктов.</p>
+        <div class="result__actions">
+          <button class="btn" type="button" id="restartBtn">Пройти ещё раз</button>
+          <a class="btn btn--ghost" href="districts.html">К дистриктам</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

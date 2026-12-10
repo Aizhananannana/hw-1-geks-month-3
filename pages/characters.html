@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="district">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Персонажи — Панем</title>
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/characters.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Персонажи</h1>
+        <p>Кто есть кто: победители, бунтари и обитатели столицы.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="field">
+          <label for="charSearch">Поиск по имени</label>
+          <input class="input" id="charSearch" type="search" placeholder="Например, Пита">
+        </div>
+        <ul class="chips" aria-label="Фильтр по месту">
+          <li><button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button></li>
+          <li><button class="chip" type="button" data-filter="district" aria-pressed="false">Дистрикты</button></li>
+          <li><button class="chip" type="button" data-filter="capitol" aria-pressed="false">Капитолий</button></li>
+        </ul>
+      </div>
+
+      <ul class="char-grid" id="charGrid">
+        <li data-place="district">
+          <article class="char" style="--hue: 28">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">К</span><div><h2>Китнисс Эвердин</h2><span class="char__place">Дистрикт 12</span></div></div>
+            <p>Охотница из бедного района, ставшая символом сопротивления. Готова на всё ради младшей сестры.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 42">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">П</span><div><h2>Пита Мелларк</h2><span class="char__place">Дистрикт 12</span></div></div>
+            <p>Сын пекаря. Умеет находить подход к людям, а ещё хорошо рисует.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 160">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Г</span><div><h2>Гейл Хоторн</h2><span class="char__place">Дистрикт 12</span></div></div>
+            <p>Друг детства Китнисс и опытный охотник. Позже становится стратегом повстанцев.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 200">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">П</span><div><h2>Прим Эвердин</h2><span class="char__place">Дистрикт 12</span></div></div>
+            <p>Младшая сестра Китнисс. Мягкая и внимательная, помогает лечить людей.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 350">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Х</span><div><h2>Хеймитч Эбернети</h2><span class="char__place">Дистрикт 12</span></div></div>
+            <p>Победитель прошлых Игр и наставник трибутов. Прячет острый ум за сарказмом.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 100">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Р</span><div><h2>Руту</h2><span class="char__place">Дистрикт 11</span></div></div>
+            <p>Юная и ловкая трибутка. Лучше всех лазает по деревьям и знает, где искать еду.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="district">
+          <article class="char" style="--hue: 190">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Ф</span><div><h2>Финник Одэйр</h2><span class="char__place">Дистрикт 4</span></div></div>
+            <p>Победитель из рыбацкого округа. Известен обаянием и мастерством с трезубцем.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="capitol">
+          <article class="char" style="--hue: 320">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Э</span><div><h2>Эффи Бряк</h2><span class="char__place">Капитолий</span></div></div>
+            <p>Сопровождающая трибутов. Пунктуальна и ярка, а к подопечным привязывается всерьёз.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="capitol">
+          <article class="char" style="--hue: 270">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">Ц</span><div><h2>Цинна</h2><span class="char__place">Капитолий</span></div></div>
+            <p>Стилист трибутов. Его костюмы работают как послание, а не только как наряд.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+        <li data-place="capitol">
+          <article class="char" style="--hue: 0">
+            <div class="char__top"><span class="char__avatar" aria-hidden="true">С</span><div><h2>Корионолан Сноу</h2><span class="char__place">Капитолий</span></div></div>
+            <p>Президент Панема. Правит через страх и холодный расчёт.</p>
+            <button class="btn btn--ghost btn--small" type="button">Подробнее</button>
+          </article>
+        </li>
+      </ul>
+
+      <p class="empty" id="charEmpty" hidden>Никого не нашли. Попробуйте другое имя или сбросьте фильтр.</p>
+    </div>
+
+    <dialog class="modal" id="charModal" aria-labelledby="modalName">
+      <h2 id="modalName">Имя персонажа</h2>
+      <p class="modal__place" id="modalPlace">Место</p>
+      <p id="modalText">Описание персонажа.</p>
+      <form method="dialog"><button class="btn btn--small">Закрыть</button></form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

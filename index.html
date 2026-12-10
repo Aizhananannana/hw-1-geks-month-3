@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="district">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панем — фан-проект по мотивам «Голодных игр»</title>
+  <meta name="description" content="Фан-сайт: 12 дистриктов, персонажи, симулятор арены и викторина.">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header"></header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>Голодные<br>Игры</h1>
+        <p class="hero__lead">Двенадцать дистриктов, одна арена. Изучите страну, выберите трибута и узнайте, кто доживёт до финала.</p>
+        <div class="hero__actions">
+          <a class="btn" href="pages/arena.html">Запустить арену</a>
+          <a class="btn btn--ghost" href="pages/quiz.html">Пройти викторину</a>
+        </div>
+
+        <ul class="countdown" id="countdown" aria-label="Время до Жатвы">
+          <li><strong data-unit="days">00</strong><span>дней</span></li>
+          <li><strong data-unit="hours">00</strong><span>часов</span></li>
+          <li><strong data-unit="minutes">00</strong><span>минут</span></li>
+          <li><strong data-unit="seconds">00</strong><span>секунд</span></li>
+        </ul>
+        <p class="countdown-caption">до следующей Жатвы</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="districts-title">
+      <div class="wrap">
+        <h2 id="districts-title">Двенадцать дистриктов</h2>
+        <p>Каждый округ обеспечивает Капитолий своим ресурсом. Подробности — на странице дистриктов.</p>
+        <ol class="districts">
+          <li><span class="num">1</span><span class="trade">Предметы роскоши</span></li>
+          <li><span class="num">2</span><span class="trade">Камень и оборона</span></li>
+          <li><span class="num">3</span><span class="trade">Электроника</span></li>
+          <li><span class="num">4</span><span class="trade">Рыболовство</span></li>
+          <li><span class="num">5</span><span class="trade">Энергетика</span></li>
+          <li><span class="num">6</span><span class="trade">Транспорт</span></li>
+          <li><span class="num">7</span><span class="trade">Лесозаготовка</span></li>
+          <li><span class="num">8</span><span class="trade">Текстиль</span></li>
+          <li><span class="num">9</span><span class="trade">Зерно</span></li>
+          <li><span class="num">10</span><span class="trade">Скотоводство</span></li>
+          <li><span class="num">11</span><span class="trade">Земледелие</span></li>
+          <li><span class="num">12</span><span class="trade">Добыча угля</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="explore-title">
+      <div class="wrap">
+        <h2 id="explore-title">Что внутри</h2>
+        <div class="links">
+          <a class="link-block" href="pages/characters.html">
+            <h3>Персонажи</h3>
+            <p>Галерея с поиском и подробными карточками.</p>
+          </a>
+          <a class="link-block" href="pages/arena.html">
+            <h3>Арена</h3>
+            <p>Впишите имена трибутов и посмотрите, как пройдут Игры.</p>
+          </a>
+          <a class="link-block" href="pages/quiz.html">
+            <h3>Викторина</h3>
+            <p>Проверьте знание сюжета или узнайте свой дистрикт.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+      <p>Все иллюстрации и тексты на сайте созданы автором.</p>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

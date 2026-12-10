@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/districts.css">
+    <link rel="stylesheet" href="../css/core.css">
+</head>
+<body>
+    <header class="site-header"></header>
+
+    <section class="filters">
+        <button type="button" class="active" data-filter="all">Все районы</button>
+        <button type="button" data-filter="center">Центр</button>
+        <button type="button" data-filter="south">Юг</button>
+    </section>
+
+    <ul class="district-list">
+        <li class="district" data-group="center">
+            <span class="district__num">01</span>
+            <div>
+                <h2>Первомайский район</h2>
+                <p>Административный, культурный и деловой центр города с главными площадями и парками.</p>
+            </div>
+            <span class="district__group">Центр</span>
+        </li>
+
+        <li class="district" data-group="center">
+            <span class="district__num">02</span>
+            <div>
+                <h2>Свердловский район</h2>
+                <p>Крупный жилой и торговый сектор в северо-восточной части столицы.</p>
+            </div>
+            <span class="district__group">Центр / Восток</span>
+        </li>
+
+        <li class="district" data-group="south">
+            <span class="district__num">03</span>
+            <div>
+                <h2>Октябрьский район</h2>
+                <p>Южные микрорайоны с парковыми зонами, современными жилыми комплексами и видом на горы.</p>
+            </div>
+            <span class="district__group">Юг</span>
+        </li>
+
+        <li class="district" data-group="south">
+            <span class="district__num">04</span>
+            <div>
+                <h2>Ленинский район</h2>
+                <p>Самый густонаселённый район, охватывающий западную и юго-западную части города.</p>
+            </div>
+            <span class="district__group">Юго-Запад</span>
+        </li>
+    </ul>
+<script src="../js/main.js"></script>
+</body>
+</html>

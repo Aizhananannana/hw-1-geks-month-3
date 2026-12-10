@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="district">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Арена — Панем</title>
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/arena.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Арена</h1>
+        <p>Впишите трибутов, запустите Игры и следите за событиями день за днём.</p>
+      </div>
+    </div>
+
+    <div class="wrap arena">
+      <form class="setup" id="setupForm">
+        <div class="field">
+          <label for="names">Трибуты (по одному имени в строке)</label>
+          <textarea class="input" id="names" rows="8" placeholder="Мирра&#10;Торн&#10;Ивар&#10;Лея"></textarea>
+        </div>
+        <div class="field">
+          <label for="danger">Опасность арены</label>
+          <select class="input" id="danger">
+            <option value="low">Низкая</option>
+            <option value="mid" selected>Средняя</option>
+            <option value="high">Высокая</option>
+          </select>
+        </div>
+        <div class="setup__actions">
+          <button class="btn" type="submit">Начать Игры</button>
+          <button class="btn btn--ghost" type="reset">Сбросить</button>
+        </div>
+      </form>
+
+      <section class="stage" aria-labelledby="stageTitle">
+        <h2 class="visually-hidden" id="stageTitle">Ход Игр</h2>
+
+        <div class="status" aria-live="polite">
+          <div><strong id="dayCount">1</strong><span>день</span></div>
+          <div><strong id="aliveCount">8</strong><span>живых</span></div>
+          <div><strong id="fallenCount">0</strong><span>выбыло</span></div>
+        </div>
+
+        <div class="winner" id="winner" hidden>
+          <h2>Победитель: <span id="winnerName">Имя</span></h2>
+          <p>Игры окончены. Запустите новые, чтобы попробовать другой расклад.</p>
+        </div>
+
+        <ul class="tributes" id="tributes">
+          <li class="tribute"><span>Мирра</span><span class="tribute__district">Д4</span></li>
+          <li class="tribute"><span>Торн</span><span class="tribute__district">Д2</span></li>
+          <li class="tribute"><span>Ивар</span><span class="tribute__district">Д7</span></li>
+          <li class="tribute"><span>Лея</span><span class="tribute__district">Д11</span></li>
+          <li class="tribute"><span>Бран</span><span class="tribute__district">Д9</span></li>
+          <li class="tribute"><span>Ася</span><span class="tribute__district">Д12</span></li>
+          <li class="tribute"><span>Кай</span><span class="tribute__district">Д3</span></li>
+          <li class="tribute"><span>Ронья</span><span class="tribute__district">Д1</span></li>
+        </ul>
+
+        <ol class="log" id="log">
+          <li class="log__day">
+            <h3>День 1</h3>
+            <ul class="log__events">
+              <li class="log__event">Трибуты выходят на арену. Торн сразу забирает рюкзак у рога изобилия.</li>
+              <li class="log__event">Мирра уходит к реке и находит укрытие.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <p class="log-empty" id="logEmpty" hidden>Игры ещё не начались. Добавьте трибутов слева.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
