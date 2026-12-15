@@ -7,6 +7,7 @@
   <meta name="description" content="Фан-сайт: 12 дистриктов, персонажи, симулятор арены и викторина.">
   <link rel="stylesheet" href="css/core.css">
   <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/tab-slider.css">
 </head>
 <body>
   <a class="skip-link" href="#main">К содержимому</a>
@@ -16,7 +17,7 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <h1>Голодные<br>Игры</h1>
+        <h1>Жатва<br>начинается</h1>
         <p class="hero__lead">Двенадцать дистриктов, одна арена. Изучите страну, выберите трибута и узнайте, кто доживёт до финала.</p>
         <div class="hero__actions">
           <a class="btn" href="pages/arena.html">Запустить арену</a>
@@ -30,6 +31,44 @@
           <li><strong data-unit="seconds">00</strong><span>секунд</span></li>
         </ul>
         <p class="countdown-caption">до следующей Жатвы</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="world-title">
+      <div class="wrap">
+        <h2 id="world-title">Мир Панема</h2>
+        <div class="tab-slider" data-tab-slider>
+          <div class="tab-slider__tabs" role="tablist" aria-label="Разделы мира Панема">
+            <button class="tab-slider__tab" role="tab" id="tab-capitol" aria-controls="panel-capitol" aria-selected="true">Капитолий</button>
+            <button class="tab-slider__tab" role="tab" id="tab-districts" aria-controls="panel-districts" aria-selected="false" tabindex="-1">Дистрикты</button>
+            <button class="tab-slider__tab" role="tab" id="tab-games" aria-controls="panel-games" aria-selected="false" tabindex="-1">Игры</button>
+            <button class="tab-slider__tab" role="tab" id="tab-rebels" aria-controls="panel-rebels" aria-selected="false" tabindex="-1">Сопротивление</button>
+          </div>
+          <div class="tab-slider__viewport">
+            <div class="tab-slider__track">
+              <div class="tab-slider__panel" role="tabpanel" id="panel-capitol" aria-labelledby="tab-capitol">
+                <h3>Капитолий</h3>
+                <p>Столица Панема: роскошь, мода и власть. Здесь редко знают нужду, а Игры для горожан — главное шоу года.</p>
+                <a class="btn btn--ghost btn--small" href="pages/characters.html">Жители столицы</a>
+              </div>
+              <div class="tab-slider__panel" role="tabpanel" id="panel-districts" aria-labelledby="tab-districts">
+                <h3>Дистрикты</h3>
+                <p>Двенадцать округов снабжают столицу ресурсами. Бедность и строгий контроль делают жизнь там тяжёлой.</p>
+                <a class="btn btn--ghost btn--small" href="pages/districts.html">Все дистрикты</a>
+              </div>
+              <div class="tab-slider__panel" role="tabpanel" id="panel-games" aria-labelledby="tab-games">
+                <h3>Игры</h3>
+                <p>Ежегодное состязание: от каждого дистрикта выходят двое трибутов, а на арене остаётся один.</p>
+                <a class="btn btn--ghost btn--small" href="pages/arena.html">На арену</a>
+              </div>
+              <div class="tab-slider__panel" role="tabpanel" id="panel-rebels" aria-labelledby="tab-rebels">
+                <h3>Сопротивление</h3>
+                <p>Недовольство растёт: тихий протест перерастает в открытое восстание, где символы оказываются сильнее оружия.</p>
+                <a class="btn btn--ghost btn--small" href="pages/quiz.html">Проверить знания</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -82,6 +121,7 @@
     </div>
   </footer>
   <script src="js/main.js"></script>
+  <script src="js/tab-slider.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

@@ -10,10 +10,10 @@ const pages = [
   { path: 'pages/quiz.html', title: 'Викторина' }
 ]
 
-// const themes = {
-//   district: 'Тема: Дистрикт',
-//   capitol: 'Тема: Капитолий'
-// }
+const themes = {
+  district: 'Тема: Дистрикт',
+  capitol: 'Тема: Капитолий'
+}
 
 const generateHeader = () => {
   const links = pages.map(page => {
@@ -36,27 +36,108 @@ const generateHeader = () => {
           ${links}
         </ul>
       </nav>
+      <button class="btn btn--small header-cta" type="button" data-modal-open>Стать трибутом</button>
       <button class="theme-toggle" id="themeToggle" type="button"></button>
     </div>`
 }
 
-// const initTheme = () => {
-//   const root = document.documentElement
-//   const toggle = document.getElementById('themeToggle')
+const initTheme = () => {
+  const root = document.documentElement
+  const toggle = document.getElementById('themeToggle')
 
-//   const applyTheme = (name) => {
-//     root.dataset.theme = name
-//     toggle.textContent = themes[name]
-//     try { localStorage.setItem('theme', name) } catch (e) {}
-//   }
+  const applyTheme = (name) => {
+    root.dataset.theme = name
+    toggle.textContent = themes[name]
+    try { localStorage.setItem('theme', name) } catch (e) {}
+  }
 
-//   let saved = null
-//   try { saved = localStorage.getItem('theme') } catch (e) {}
+  let saved = null
+  try { saved = localStorage.getItem('theme') } catch (e) {}
 
-//   applyTheme(saved in themes ? saved : 'district')
-//   toggle.addEventListener('click', () =>
-//     applyTheme(root.dataset.theme === 'district' ? 'capitol' : 'district'))
-// }
+  applyTheme(saved in themes ? saved : 'district')
+  toggle.addEventListener('click', () =>
+    applyTheme(root.dataset.theme === 'district' ? 'capitol' : 'district'))
+}
+
+const generateModal = () => {
+  const options = Array.from({ length: 12 }, (_, i) =>
+    `<option value="${i + 1}">Дистрикт ${i + 1}</option>`).join('')
+
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="popup" id="popup">
+      <div class="popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <button class="popup__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        <p class="popup__eyebrow">Жатва</p>
+        <h2 id="popupTitle">Регистрация трибута</h2>
+        <p class="popup__text">Впишите имя и выберите дистрикт. Остальное решит жребий.</p>
+        <div class="popup__fields">
+          <div class="field">
+            <label for="popupName">Имя трибута</label>
+            <input class="input" id="popupName" type="text" placeholder="Например, Мирра">
+          </div>
+          <div class="field">
+            <label for="popupDistrict">Дистрикт</label>
+            <select class="input" id="popupDistrict">${options}</select>
+          </div>
+        </div>
+        <button class="btn" type="button">Отправить</button>
+      </div>
+    </div>`)
+}
+
+const initModal = () => {
+  const popup = document.getElementById('popup')
+  let lastFocused = null
+
+  const open = () => {
+    lastFocused = document.activeElement
+    popup.inert = false
+    popup.classList.add('is-open')
+    document.body.classList.add('no-scroll')
+    popup.querySelector('input').focus()
+  }
+
+  const close = () => {
+    popup.classList.remove('is-open')
+    popup.inert = true
+    document.body.classList.remove('no-scroll')
+    if (lastFocused) lastFocused.focus()
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-modal-open]')) {
+      open()
+    } else if (e.target.closest('[data-modal-close]') || e.target === popup) {
+      close()
+    }
+  })
+
+  document.addEventListener('keydown', (e) => {
+    if (!popup.classList.contains('is-open')) return
+
+    if (e.key === 'Escape') {
+      close()
+      return
+    }
+
+    if (e.key === 'Tab') {
+      const items = [...popup.querySelectorAll('button, input, select')]
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+  })
+
+  popup.inert = true
+}
 
 generateHeader()
+generateModal()
 initTheme()
+initModal()
