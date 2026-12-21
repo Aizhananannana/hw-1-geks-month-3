@@ -297,3 +297,13 @@ body.no-scroll { overflow: hidden; }
 .popup h2 { font-size: var(--step-3); }
 .popup__text { color: var(--muted); }
 .popup__fields { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+
+:root { --error: #ff8f84; --ok: #6cc489; }
+:root[data-theme="capitol"] { --error: #b3261e; --ok: #1e7a42; }
+
+.field__error { min-height: 1.25em; margin: 0; font-size: var(--step--1); color: var(--error); }
+.input.is-invalid { border-color: var(--error); }
+.input.is-valid { border-color: var(--ok); }
+
+.popup__success { padding-top: .5rem; }
+.popup__success:focus { outline: none; }

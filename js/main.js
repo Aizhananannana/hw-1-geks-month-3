@@ -1,178 +1,274 @@
-
 const header = document.querySelector('header')
 
 const isMainPage = window.location.pathname.includes('index') || window.location.pathname.endsWith('/')
 const prefix = isMainPage ? '' : '../'
 
 const pages = [
-    { path: 'pages/districts.html', title: 'Дистрикты' },
-    { path: 'pages/characters.html', title: 'Персонажи' },
-    { path: 'pages/arena.html', title: 'Арена' },
-    { path: 'pages/quiz.html', title: 'Викторина' }
+  { path: 'pages/districts.html', title: 'Дистрикты' },
+  { path: 'pages/characters.html', title: 'Персонажи' },
+  { path: 'pages/arena.html', title: 'Арена' },
+  { path: 'pages/quiz.html', title: 'Викторина' },
+  { path: 'pages/apply.html', title: 'Заявка' }
 ]
 
 const themes = {
-    district: 'Тема: Дистрикт',
-    capitol: 'Тема: Капитолий'
+  district: 'Тема: Дистрикт',
+  capitol: 'Тема: Капитолий'
 }
 
+const MESSAGE_LIMIT = 300
 
+const validationRules = {
+  name: (value) => {
+    const v = value.trim()
+    if (!v) return 'Введите имя'
+    if (v.length < 2) return 'Минимум 2 символа'
+    if (!/^[A-Za-zА-Яа-яЁё\s'-]+$/.test(v)) return 'Имя может содержать только буквы'
+    return ''
+  },
+  age: (value) => {
+    const v = value.trim()
+    if (!v) return 'Укажите возраст'
+    if (!/^\d+$/.test(v)) return 'Возраст — только цифры'
+    const age = Number(v)
+    if (age < 12 || age > 18) return 'Возраст должен быть от 12 до 18 лет'
+    return ''
+  },
+  email: (value) => {
+    const v = value.trim()
+    if (!v) return 'Введите почту'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Введите почту в формате name@mail.com'
+    return ''
+  },
+  phone: (value) => {
+    const v = value.trim()
+    if (!v) return 'Введите телефон'
+    if (!/^\+?[\d\s()-]+$/.test(v)) return 'В номере могут быть только цифры, пробелы, скобки и дефис'
+    const digits = v.replace(/\D/g, '')
+    if (digits.length < 10 || digits.length > 14) return 'В номере должно быть от 10 до 14 цифр'
+    return ''
+  },
+  district: (value) => (value ? '' : 'Выберите дистрикт'),
+  message: (value) => {
+    const v = value.trim()
+    if (!v) return 'Расскажите о себе'
+    if (v.length < 10) return 'Напишите хотя бы 10 символов'
+    if (v.length > MESSAGE_LIMIT) return `Не больше ${MESSAGE_LIMIT} символов`
+    return ''
+  },
+  agree: (_value, field) => (field.checked ? '' : 'Нужно ваше согласие')
+}
 
+const setupValidation = (form, { onSuccess } = {}) => {
+  const fields = [...form.querySelectorAll('[name]')]
+
+  const showError = (field, message) => {
+    const error = document.getElementById(`${field.id}Error`)
+    if (error) error.textContent = message
+    field.setAttribute('aria-invalid', message ? 'true' : 'false')
+    if (field.type !== 'checkbox') {
+      field.classList.toggle('is-invalid', Boolean(message))
+      field.classList.toggle('is-valid', !message && field.value.trim() !== '')
+    }
+  }
+
+  const validateField = (field) => {
+    const message = validationRules[field.name](field.value, field)
+    showError(field, message)
+    return !message
+  }
+
+  fields.forEach((field) => {
+    field.addEventListener('blur', () => validateField(field))
+    field.addEventListener('change', () => validateField(field))
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field)
+    })
+  })
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const invalid = fields.filter((field) => !validateField(field))
+    if (invalid.length) {
+      invalid[0].focus()
+      return
+    }
+    if (onSuccess) onSuccess(Object.fromEntries(new FormData(form)))
+  })
+
+  const reset = () => {
+    form.reset()
+    fields.forEach((field) => {
+      showError(field, '')
+      field.classList.remove('is-valid', 'is-invalid')
+      field.removeAttribute('aria-invalid')
+    })
+  }
+
+  return { reset }
+}
 
 const generateHeader = () => {
-    const links = pages.map(page => {
-        const current = window.location.pathname.endsWith(page.path)
-            ? ' aria-current="page"'
-            : ''
+  const links = pages.map(page => {
+    const current = window.location.pathname.endsWith(page.path) ? ' aria-current="page"' : ''
+    return `<li><a href="${prefix}${page.path}"${current}>${page.title}</a></li>`
+  }).join('')
 
-        return `<li><a href="${prefix}${page.path}"${current}>${page.title}</a></li>`
-    }).join('')
-
-    header.innerHTML = `
-        <div class="wrap">
-            <a class="logo" href="${prefix}index.html" aria-label="Панем — на главную">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="16" cy="16" r="14"/>
-                    <path d="M6 20c5-1 8-4 10-9 2 5 5 8 10 9M16 11v11"/>
-                </svg>
-                Панем
-            </a>
-
-            <nav class="nav" aria-label="Основная навигация">
-                <ul>
-                    <li><a href="${prefix}index.html"${isMainPage ? ' aria-current="page"' : ''}>Главная</a></li>
-                    ${links}
-                </ul>
-            </nav>
-
-            <button class="btn btn--small header-cta" type="button" data-modal-open>
-                Стать трибутом
-            </button>
-
-            <button class="theme-toggle" id="themeToggle" type="button"></button>
-        </div>
-    `
+  header.innerHTML = `
+    <div class="wrap">
+      <a class="logo" href="${prefix}index.html" aria-label="Панем — на главную">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="16" cy="16" r="14"/>
+          <path d="M6 20c5-1 8-4 10-9 2 5 5 8 10 9M16 11v11"/>
+        </svg>
+        Панем
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="${prefix}index.html"${isMainPage ? ' aria-current="page"' : ''}>Главная</a></li>
+          ${links}
+        </ul>
+      </nav>
+      <button class="btn btn--small header-cta" type="button" data-modal-open>Стать трибутом</button>
+      <button class="theme-toggle" id="themeToggle" type="button"></button>
+    </div>`
 }
-
-
-
-
-
-const initTheme = () => {
-    const root = document.documentElement
-    const toggle = document.getElementById('themeToggle')
-
-    const applyTheme = (name) => {
-        root.dataset.theme = name
-        toggle.textContent = themes[name]
-
-        try {
-            localStorage.setItem('theme', name)
-        } catch (e) {}
-    }
-
-    let saved = null
-
-    try {
-        saved = localStorage.getItem('theme')
-    } catch (e) {}
-
-    applyTheme(saved in themes ? saved : 'district')
-
-    toggle.addEventListener('click', () =>
-        applyTheme(root.dataset.theme === 'district' ? 'capitol' : 'district')
-    )
-}
-
-
-// GENERATE MODAL
 
 const generateModal = () => {
-    const options = Array.from({ length: 12 }, (_, i) =>
-        `<option value="${i + 1}">Дистрикт ${i + 1}</option>`
-    ).join('')
+  const options = Array.from({ length: 12 }, (_, i) =>
+    `<option value="${i + 1}">Дистрикт ${i + 1}</option>`).join('')
 
-    document.body.insertAdjacentHTML('beforeend', `
-        <div class="popup" id="popup">
-            <div class="popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="popup" id="popup">
+      <div class="popup__dialog" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+        <button class="popup__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
+        <p class="popup__eyebrow">Жатва</p>
+        <h2 id="popupTitle">Регистрация трибута</h2>
 
-                <button class="popup__close" type="button" data-modal-close aria-label="Закрыть окно">×</button>
-
-                <p class="popup__eyebrow">Жатва</p>
-
-                <h2 id="popupTitle">Регистрация трибута</h2>
-
-                <p class="popup__text">
-                    Впишите имя и выберите дистрикт. Остальное решит жребий.
-                </p>
-
-                <div class="popup__fields">
-                    <div class="field">
-                        <label for="popupName">Имя трибута</label>
-                        <input class="input" id="popupName" type="text" placeholder="Например, Мирра">
-                    </div>
-
-                    <div class="field">
-                        <label for="popupDistrict">Дистрикт</label>
-                        <select class="input" id="popupDistrict">
-                            ${options}
-                        </select>
-                    </div>
-                </div>
-
-                <button class="btn" type="button">Отправить</button>
-
+        <form id="popupForm" novalidate>
+          <p class="popup__text">Впишите данные и выберите дистрикт. Остальное решит жребий.</p>
+          <div class="popup__fields">
+            <div class="field">
+              <label for="popupName">Имя трибута</label>
+              <input class="input" id="popupName" name="name" type="text" autocomplete="name" placeholder="Например, Мирра">
+              <p class="field__error" id="popupNameError" role="alert"></p>
             </div>
+            <div class="field">
+              <label for="popupAge">Возраст</label>
+              <input class="input" id="popupAge" name="age" type="text" inputmode="numeric">
+              <p class="field__error" id="popupAgeError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="popupEmail">Электронная почта</label>
+              <input class="input" id="popupEmail" name="email" type="email" autocomplete="email">
+              <p class="field__error" id="popupEmailError" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="popupDistrict">Дистрикт</label>
+              <select class="input" id="popupDistrict" name="district">
+                <option value="">Выберите дистрикт</option>
+                ${options}
+              </select>
+              <p class="field__error" id="popupDistrictError" role="alert"></p>
+            </div>
+          </div>
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+
+        <div class="popup__success" id="popupSuccess" tabindex="-1" hidden>
+          <p class="popup__text" id="popupSuccessText"></p>
+          <button class="btn btn--ghost" type="button" data-modal-close>Закрыть</button>
         </div>
-    `)
+      </div>
+    </div>`)
 }
-
-
 
 const initModal = () => {
-    const popup = document.querySelector('#popup')
-    const openBtn = document.querySelector('[data-modal-open]')
-    const closeBtn = document.querySelector('[data-modal-close]')
+  const popup = document.getElementById('popup')
+  const form = document.getElementById('popupForm')
+  const success = document.getElementById('popupSuccess')
+  const successText = document.getElementById('popupSuccessText')
+  let lastFocused = null
 
-    const hide = () => {
-        popup.classList.remove('is-open')
-        document.body.classList.remove('no-scroll')
-        popup.inert = true
+  const validation = setupValidation(form, {
+    onSuccess: (data) => {
+      console.log('Регистрация трибута:', data)
+      successText.textContent = `Готово, ${data.name.trim()}! Вы записаны от дистрикта ${data.district}.`
+      form.hidden = true
+      success.hidden = false
+      success.focus()
+    }
+  })
+
+  const open = () => {
+    lastFocused = document.activeElement
+    validation.reset()
+    success.hidden = true
+    form.hidden = false
+    popup.inert = false
+    popup.classList.add('is-open')
+    document.body.classList.add('no-scroll')
+    form.querySelector('input').focus()
+  }
+
+  const close = () => {
+    popup.classList.remove('is-open')
+    popup.inert = true
+    document.body.classList.remove('no-scroll')
+    if (lastFocused) lastFocused.focus()
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-modal-open]')) {
+      open()
+    } else if (e.target.closest('[data-modal-close]') || e.target === popup) {
+      close()
+    }
+  })
+
+  document.addEventListener('keydown', (e) => {
+    if (!popup.classList.contains('is-open')) return
+
+    if (e.key === 'Escape') {
+      close()
+      return
     }
 
-    const show = () => {
-        popup.classList.add('is-open')
-        document.body.classList.add('no-scroll')
-        popup.inert = false
-
-        popup.querySelector('input').focus()
+    if (e.key === 'Tab') {
+      const items = [...popup.querySelectorAll('button, input, select')]
+        .filter((el) => !el.closest('[hidden]'))
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
+  })
 
-    hide()
-
-    openBtn.onclick = () => {
-        show()
-    }
-
-    closeBtn.onclick = () => {
-        hide()
-    }
-
-    popup.onclick = (event) => {
-        if (event.target === popup) {
-            hide()
-        }
-    }
-
-    document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && popup.classList.contains('is-open')) {
-            hide()
-        }
-    })
+  popup.inert = true
 }
 
+const initTheme = () => {
+  const root = document.documentElement
+  const toggle = document.getElementById('themeToggle')
 
-// START
+  const applyTheme = (name) => {
+    root.dataset.theme = name
+    toggle.textContent = themes[name]
+    try { localStorage.setItem('theme', name) } catch (e) {}
+  }
+
+  let saved = null
+  try { saved = localStorage.getItem('theme') } catch (e) {}
+
+  applyTheme(saved in themes ? saved : 'district')
+  toggle.addEventListener('click', () =>
+    applyTheme(root.dataset.theme === 'district' ? 'capitol' : 'district'))
+}
 
 generateHeader()
 generateModal()
