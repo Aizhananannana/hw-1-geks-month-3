@@ -1,13 +1,24 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="district">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Панем — фан-проект по мотивам «Голодных игр»</title>
   <meta name="description" content="Фан-сайт: 12 дистриктов, персонажи, симулятор арены и викторина.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var map = { dark: 'dark', light: 'light', district: 'dark', capitol: 'light' };
+        var theme = map[saved] || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/core.css">
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/tab-slider.css">
+  <link rel="stylesheet" href="css/cards.css">
 </head>
 <body>
   <a class="skip-link" href="#main">К содержимому</a>
@@ -72,6 +83,147 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="arenas-title">
+      <div class="wrap">
+        <div class="arenas__head">
+          <div>
+            <h2 id="arenas-title">Арены Игр</h2>
+            <p>Каждая арена по-своему испытывает трибутов. Выберите место и посмотрите, кто там выживет.</p>
+          </div>
+          <div class="arenas__tools">
+            <ul class="chips" aria-label="Фильтр арен по опасности">
+              <li><button class="chip" type="button" data-arena-filter="all" aria-pressed="true">Все</button></li>
+              <li><button class="chip" type="button" data-arena-filter="mild" aria-pressed="false">Умеренные</button></li>
+              <li><button class="chip" type="button" data-arena-filter="deadly" aria-pressed="false">Смертельные</button></li>
+            </ul>
+            <span class="arenas__count" id="arenaCount" aria-live="polite"></span>
+          </div>
+        </div>
+        <ul class="card-grid">
+          <li data-danger="3">
+            <article class="card" style="--hue: 135">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Умеренный</span>
+                  <span class="danger" role="img" aria-label="Опасность: 3 из 5"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span></span>
+                </div>
+                <h3 class="card__title">Густой лес</h3>
+                <p class="card__subtitle">Дичь, ручьи и много укрытий</p>
+                <p class="card__text">Здесь легко найти еду и воду, но кроны деревьев скрывают соперников, а засаду можно проглядеть до последнего шага.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>много</dd></div><div><dt>Еда</dt><dd>много</dd></div><div><dt>Укрытие</dt><dd>много</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-danger="4">
+            <article class="card" style="--hue: 38">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Жаркий</span>
+                  <span class="danger" role="img" aria-label="Опасность: 4 из 5"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                </div>
+                <h3 class="card__title">Пустыня</h3>
+                <p class="card__subtitle">Днём жара, ночью холод</p>
+                <p class="card__text">Тени почти нет, а колодцы редки. Побеждает тот, кто лучше всех распорядится запасом воды.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>мало</dd></div><div><dt>Еда</dt><dd>мало</dd></div><div><dt>Укрытие</dt><dd>мало</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-danger="4">
+            <article class="card" style="--hue: 170">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 1 4 0"/><path d="M2 16c3-3 5 3 8 0s5 3 8 0 3 1 4 0"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Влажный</span>
+                  <span class="danger" role="img" aria-label="Опасность: 4 из 5"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span></span>
+                </div>
+                <h3 class="card__title">Болото</h3>
+                <p class="card__subtitle">Топи и туман под ногами</p>
+                <p class="card__text">Видимость плохая, почва ненадёжная, а вода непригодна для питья. Каждый шаг приходится проверять.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>средне</dd></div><div><dt>Еда</dt><dd>средне</dd></div><div><dt>Укрытие</dt><dd>средне</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-danger="5">
+            <article class="card" style="--hue: 205">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Холодный</span>
+                  <span class="danger" role="img" aria-label="Опасность: 5 из 5"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+                </div>
+                <h3 class="card__title">Ледяные горы</h3>
+                <p class="card__subtitle">Мороз, ветер и обрывы</p>
+                <p class="card__text">Без огня и тёплой одежды здесь долго не продержаться. Одна ошибка на склоне стоит дороже любой схватки.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>средне</dd></div><div><dt>Еда</dt><dd>мало</dd></div><div><dt>Укрытие</dt><dd>мало</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-danger="3">
+            <article class="card" style="--hue: 280">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20V8h6v12M10 20V4h6v16M16 20v-9h4v9M3 20h18"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Городской</span>
+                  <span class="danger" role="img" aria-label="Опасность: 3 из 5"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span></span>
+                </div>
+                <h3 class="card__title">Руины города</h3>
+                <p class="card__subtitle">Заброшенные улицы и крыши</p>
+                <p class="card__text">Много укрытий и лазеек, но каждый поворот может оказаться ловушкой. Тихо двигаться здесь важнее, чем быстро.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>средне</dd></div><div><dt>Еда</dt><dd>мало</dd></div><div><dt>Укрытие</dt><dd>много</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li data-danger="2">
+            <article class="card" style="--hue: 195">
+              <div class="card__media" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 17c3 0 3 1.5 6 1.5s3-1.5 6-1.5 3 1.5 6 1.5M12 14V6M12 6c-3 0-5 2-5 4M12 6c3 0 5 2 5 4"/></svg>
+              </div>
+              <div class="card__body">
+                <div class="card__meta">
+                  <span class="card__tag">Прибрежный</span>
+                  <span class="danger" role="img" aria-label="Опасность: 2 из 5"><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span></span>
+                </div>
+                <h3 class="card__title">Остров</h3>
+                <p class="card__subtitle">Рыба, пресная вода и скалы</p>
+                <p class="card__text">Спокойный старт: еды хватает, ориентиры хорошо видны. Но места мало, и встречи с соперниками не избежать.</p>
+                <dl class="card__facts"><div><dt>Вода</dt><dd>много</dd></div><div><dt>Еда</dt><dd>много</dd></div><div><dt>Укрытие</dt><dd>средне</dd></div></dl>
+                <div class="card__footer">
+                  <a class="btn btn--small" href="pages/arena.html">Отправить трибутов</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="districts-title">
       <div class="wrap">
         <h2 id="districts-title">Двенадцать дистриктов</h2>
@@ -122,6 +274,7 @@
   </footer>
   <script src="js/main.js"></script>
   <script src="js/tab-slider.js"></script>
+  <script src="js/cards.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

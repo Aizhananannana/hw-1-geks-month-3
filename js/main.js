@@ -11,9 +11,19 @@ const pages = [
   { path: 'pages/apply.html', title: 'Заявка' }
 ]
 
-const themes = {
-  district: 'Тема: Дистрикт',
-  capitol: 'Тема: Капитолий'
+const THEME_KEY = 'theme'
+
+const themeView = {
+  dark: {
+    label: 'Светлая',
+    title: 'Включить светлую тему',
+    icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>'
+  },
+  light: {
+    label: 'Тёмная',
+    title: 'Включить тёмную тему',
+    icon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+  }
 }
 
 const MESSAGE_LIMIT = 300
@@ -256,18 +266,31 @@ const initTheme = () => {
   const root = document.documentElement
   const toggle = document.getElementById('themeToggle')
 
-  const applyTheme = (name) => {
-    root.dataset.theme = name
-    toggle.textContent = themes[name]
-    try { localStorage.setItem('theme', name) } catch (e) {}
+  const render = (theme) => {
+    const view = themeView[theme]
+    toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${view.icon}</svg><span>${view.label}</span>`
+    toggle.setAttribute('aria-label', view.title)
+    toggle.title = view.title
   }
 
-  let saved = null
-  try { saved = localStorage.getItem('theme') } catch (e) {}
+  const applyTheme = (theme, save = true) => {
+    root.dataset.theme = theme
+    render(theme)
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, theme) } catch (e) {}
+    }
+  }
 
-  applyTheme(saved in themes ? saved : 'district')
-  toggle.addEventListener('click', () =>
-    applyTheme(root.dataset.theme === 'district' ? 'capitol' : 'district'))
+  const current = root.dataset.theme in themeView ? root.dataset.theme : 'dark'
+  applyTheme(current, false)
+
+  toggle.addEventListener('click', () => {
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')
+  })
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_KEY && e.newValue in themeView) applyTheme(e.newValue, false)
+  })
 }
 
 generateHeader()
