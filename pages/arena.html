@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="district">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Арена — Панем</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var map = { dark: 'dark', light: 'light', district: 'dark', capitol: 'light' };
+        var theme = map[saved] || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="../css/core.css">
   <link rel="stylesheet" href="../css/arena.css">
 </head>
@@ -85,6 +95,7 @@
     </div>
   </footer>
 
+  <script src="../js/config.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

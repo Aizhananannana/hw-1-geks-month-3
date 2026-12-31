@@ -1,58 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../css/districts.css">
-    <link rel="stylesheet" href="../css/core.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дистрикты — Панем</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var map = { dark: 'dark', light: 'light', district: 'dark', capitol: 'light' };
+        var theme = map[saved] || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/districts.css">
 </head>
 <body>
-    <header class="site-header"></header>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header"></header>
 
-    <section class="filters">
-        <button type="button" class="active" data-filter="all">Все районы</button>
-        <button type="button" data-filter="center">Центр</button>
-        <button type="button" data-filter="south">Юг</button>
-    </section>
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Дистрикты</h1>
+        <p>Двенадцать округов, и у каждого своя работа на благо столицы.</p>
+      </div>
+    </div>
 
-    <ul class="district-list">
-        <li class="district" data-group="center">
-            <span class="district__num">01</span>
-            <div>
-                <h2>Первомайский район</h2>
-                <p>Административный, культурный и деловой центр города с главными площадями и парками.</p>
-            </div>
-            <span class="district__group">Центр</span>
+    <div class="wrap">
+      <div class="filters">
+        <ul class="chips" aria-label="Фильтр по виду деятельности">
+          <li><button class="chip" type="button" data-filter="all" aria-pressed="true">Все</button></li>
+          <li><button class="chip" type="button" data-filter="mining" aria-pressed="false">Добыча</button></li>
+          <li><button class="chip" type="button" data-filter="farming" aria-pressed="false">Хозяйство</button></li>
+          <li><button class="chip" type="button" data-filter="industry" aria-pressed="false">Производство</button></li>
+          <li><button class="chip" type="button" data-filter="luxury" aria-pressed="false">Роскошь</button></li>
+        </ul>
+      </div>
+
+      <ol class="district-list" id="districtList">
+        <li class="district" data-group="luxury">
+          <span class="district__num">1</span>
+          <div><h2>Предметы роскоши</h2><p>Мастерские украшений и редких вещей для столицы. Жители живут лучше других и охотно участвуют в Играх.</p></div>
+          <span class="district__group">Роскошь</span>
         </li>
-
-        <li class="district" data-group="center">
-            <span class="district__num">02</span>
-            <div>
-                <h2>Свердловский район</h2>
-                <p>Крупный жилой и торговый сектор в северо-восточной части столицы.</p>
-            </div>
-            <span class="district__group">Центр / Восток</span>
+        <li class="district" data-group="mining">
+          <span class="district__num">2</span>
+          <div><h2>Камень и оборона</h2><p>Каменоломни и оружейные цеха. Здесь учат военному делу, а многие семьи служат при армии.</p></div>
+          <span class="district__group">Добыча</span>
         </li>
-
-        <li class="district" data-group="south">
-            <span class="district__num">03</span>
-            <div>
-                <h2>Октябрьский район</h2>
-                <p>Южные микрорайоны с парковыми зонами, современными жилыми комплексами и видом на горы.</p>
-            </div>
-            <span class="district__group">Юг</span>
+        <li class="district" data-group="industry">
+          <span class="district__num">3</span>
+          <div><h2>Электроника</h2><p>Заводы по сборке техники и приборов. Отсюда выходят устройства, которыми пользуется вся страна.</p></div>
+          <span class="district__group">Производство</span>
         </li>
-
-        <li class="district" data-group="south">
-            <span class="district__num">04</span>
-            <div>
-                <h2>Ленинский район</h2>
-                <p>Самый густонаселённый район, охватывающий западную и юго-западную части города.</p>
-            </div>
-            <span class="district__group">Юго-Запад</span>
+        <li class="district" data-group="farming">
+          <span class="district__num">4</span>
+          <div><h2>Рыболовство</h2><p>Прибрежный округ: рыбаки, сети и порты. Море кормит и сам дистрикт, и столицу.</p></div>
+          <span class="district__group">Хозяйство</span>
         </li>
-    </ul>
-<script src="../js/main.js"></script>
+        <li class="district" data-group="industry">
+          <span class="district__num">5</span>
+          <div><h2>Энергетика</h2><p>Электростанции, снабжающие током всю страну. Работа ответственная и опасная.</p></div>
+          <span class="district__group">Производство</span>
+        </li>
+        <li class="district" data-group="industry">
+          <span class="district__num">6</span>
+          <div><h2>Транспорт</h2><p>Поезда, машины и воздушный транспорт. Здесь строят и чинят всё, что движется.</p></div>
+          <span class="district__group">Производство</span>
+        </li>
+        <li class="district" data-group="mining">
+          <span class="district__num">7</span>
+          <div><h2>Лесозаготовка</h2><p>Леса, лесопилки и бумажные фабрики. Рабочие привыкли к высоте и тяжёлому труду.</p></div>
+          <span class="district__group">Добыча</span>
+        </li>
+        <li class="district" data-group="industry">
+          <span class="district__num">8</span>
+          <div><h2>Текстиль</h2><p>Ткацкие фабрики шьют форму и одежду. Смены длинные, оплата скромная.</p></div>
+          <span class="district__group">Производство</span>
+        </li>
+        <li class="district" data-group="farming">
+          <span class="district__num">9</span>
+          <div><h2>Зерно</h2><p>Поля и мельницы, где растят и перемалывают злаки. Хлеб для страны начинается здесь.</p></div>
+          <span class="district__group">Хозяйство</span>
+        </li>
+        <li class="district" data-group="farming">
+          <span class="district__num">10</span>
+          <div><h2>Скотоводство</h2><p>Фермы и пастбища, дающие мясо, молоко и кожу. Люди живут рядом с животными.</p></div>
+          <span class="district__group">Хозяйство</span>
+        </li>
+        <li class="district" data-group="farming">
+          <span class="district__num">11</span>
+          <div><h2>Земледелие</h2><p>Огромные сады и поля под надзором охраны. Урожай почти целиком уходит в столицу.</p></div>
+          <span class="district__group">Хозяйство</span>
+        </li>
+        <li class="district" data-group="mining">
+          <span class="district__num">12</span>
+          <div><h2>Добыча угля</h2><p>Шахты на севере страны. Один из самых бедных округов.</p></div>
+          <span class="district__group">Добыча</span>
+        </li>
+      </ol>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/districts.js"></script>
 </body>
 </html>

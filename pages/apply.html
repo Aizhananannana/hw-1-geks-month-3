@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка — Панем</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var map = { dark: 'dark', light: 'light', district: 'dark', capitol: 'light' };
+        var theme = map[saved] || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/core.css">
+  <link rel="stylesheet" href="../css/apply.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header"></header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Заявка</h1>
+        <p>Хотите попасть в список трибутов? Заполните анкету, мы свяжемся с вами.</p>
+      </div>
+    </div>
+
+    <div class="wrap apply">
+      <form class="apply-form" id="applyForm" novalidate>
+        <div class="apply-form__grid">
+          <div class="field">
+            <label for="name">Имя</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" aria-describedby="nameError">
+            <p class="field__error" id="nameError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="age">Возраст</label>
+            <input class="input" id="age" name="age" type="text" inputmode="numeric" aria-describedby="ageError">
+            <p class="field__error" id="ageError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" aria-describedby="emailError">
+            <p class="field__error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+996 555 123 456" aria-describedby="phoneError">
+            <p class="field__error" id="phoneError" role="alert"></p>
+          </div>
+
+          <div class="field apply-form__wide">
+            <label for="district">Дистрикт</label>
+            <select class="input" id="district" name="district" aria-describedby="districtError">
+              <option value="">Выберите дистрикт</option>
+              <option value="1">Дистрикт 1</option>
+              <option value="2">Дистрикт 2</option>
+              <option value="3">Дистрикт 3</option>
+              <option value="4">Дистрикт 4</option>
+              <option value="5">Дистрикт 5</option>
+              <option value="6">Дистрикт 6</option>
+              <option value="7">Дистрикт 7</option>
+              <option value="8">Дистрикт 8</option>
+              <option value="9">Дистрикт 9</option>
+              <option value="10">Дистрикт 10</option>
+              <option value="11">Дистрикт 11</option>
+              <option value="12">Дистрикт 12</option>
+            </select>
+            <p class="field__error" id="districtError" role="alert"></p>
+          </div>
+
+          <div class="field apply-form__wide">
+            <label for="message">Почему вы хотите участвовать</label>
+            <textarea class="input" id="message" name="message" rows="5" aria-describedby="messageError messageCount"></textarea>
+            <div class="field__meta">
+              <p class="field__error" id="messageError" role="alert"></p>
+              <span class="field__count" id="messageCount">0 / 300</span>
+            </div>
+          </div>
+
+          <div class="field apply-form__wide">
+            <label class="check" for="agree">
+              <input id="agree" name="agree" type="checkbox" aria-describedby="agreeError">
+              <span>Я согласен на обработку данных и понимаю, что это учебный проект</span>
+            </label>
+            <p class="field__error" id="agreeError" role="alert"></p>
+          </div>
+        </div>
+
+        <p class="form-status" id="applyStatus" role="alert"></p>
+        <button class="btn" type="submit">Отправить заявку</button>
+      </form>
+
+      <div class="form-success" id="formSuccess" tabindex="-1" hidden>
+        <h2>Заявка принята</h2>
+        <p id="successText">Спасибо! Мы свяжемся с вами.</p>
+        <button class="btn btn--ghost" type="button" id="newApply">Подать ещё одну</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Фан-проект. Не связан с правообладателями «Голодных игр» и не является официальным.</p>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/apply.js"></script>
+</body>
+</html>

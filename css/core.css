@@ -314,3 +314,7 @@ body.no-scroll { overflow: hidden; }
 
 .popup__success { padding-top: .5rem; }
 .popup__success:focus { outline: none; }
+
+.form-status { min-height: 1.25em; margin: 0 0 1rem; font-size: var(--step--1); color: var(--error); }
+.btn:disabled { opacity: .5; cursor: wait; }
+.btn:disabled:hover { background: var(--accent); color: var(--accent-ink); }

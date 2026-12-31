@@ -224,6 +224,18 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="weather-title">
+      <div class="wrap">
+        <h2 id="weather-title">Погода на прототипах арен</h2>
+        <p>Для каждой арены мы выбрали реальное место с похожим ландшафтом. Данные приходят с сервера Open-Meteo в реальном времени.</p>
+        <div class="weather__bar">
+          <p class="weather__status" id="weatherStatus" aria-live="polite"></p>
+          <button class="btn btn--ghost btn--small" type="button" id="weatherRefresh">Обновить</button>
+        </div>
+        <ul class="card-grid" id="weatherGrid"></ul>
+      </div>
+    </section>
+
     <section class="section" aria-labelledby="districts-title">
       <div class="wrap">
         <h2 id="districts-title">Двенадцать дистриктов</h2>
@@ -272,9 +284,11 @@
       <p>Все иллюстрации и тексты на сайте созданы автором.</p>
     </div>
   </footer>
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
   <script src="js/tab-slider.js"></script>
   <script src="js/cards.js"></script>
+  <script src="js/weather.js"></script>
   <script src="js/index.js"></script>
 </body>
 </html>

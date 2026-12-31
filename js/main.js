@@ -118,6 +118,72 @@ const setupValidation = (form, { onSuccess } = {}) => {
   return { reset }
 }
 
+const FIELD_LABELS = {
+  name: 'Имя',
+  age: 'Возраст',
+  email: 'Почта',
+  phone: 'Телефон',
+  district: 'Дистрикт',
+  message: 'Сообщение'
+}
+
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (ch) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[ch]))
+
+const buildTelegramMessage = (title, data) => {
+  const lines = Object.entries(data)
+    .filter(([key, value]) => FIELD_LABELS[key] && String(value).trim() !== '')
+    .map(([key, value]) => `<b>${FIELD_LABELS[key]}:</b> ${escapeHtml(String(value).trim())}`)
+  const time = new Date().toLocaleString('ru-RU')
+  return [`<b>${escapeHtml(title)}</b>`, '', ...lines, '', `<i>${time}</i>`].join('\n')
+}
+
+const sendToTelegram = async (text) => {
+  if (typeof TELEGRAM_CONFIG === 'undefined') {
+    throw new Error('файл js/config.js не подключён к этой странице (проверьте тег <script> перед main.js)')
+  }
+  const config = TELEGRAM_CONFIG
+  const isPlaceholder = (value) => !value || String(value).startsWith('ВСТАВЬТЕ')
+  if (isPlaceholder(config.token) || isPlaceholder(config.chatId)) {
+    throw new Error('в js/config.js не заполнены token или chatId')
+  }
+
+  const response = await fetch(`https://api.telegram.org/bot${config.token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: config.chatId, text, parse_mode: 'HTML' })
+  })
+  const result = await response.json().catch(() => ({}))
+  if (!response.ok || !result.ok) {
+    throw new Error(result.description || `Ошибка сервера ${response.status}`)
+  }
+}
+
+const submitToTelegram = async (title, data, form) => {
+  const button = form.querySelector('[type="submit"]')
+  const status = form.querySelector('.form-status')
+  const label = button.textContent
+
+  button.disabled = true
+  button.textContent = 'Отправляем...'
+  status.textContent = ''
+
+  try {
+    await sendToTelegram(buildTelegramMessage(title, data))
+    return true
+  } catch (error) {
+    console.error(error)
+    status.textContent = error instanceof TypeError
+      ? 'Нет соединения с интернетом. Попробуйте ещё раз.'
+      : `Не удалось отправить заявку: ${error.message}`
+    return false
+  } finally {
+    button.disabled = false
+    button.textContent = label
+  }
+}
+
 const generateHeader = () => {
   const links = pages.map(page => {
     const current = window.location.pathname.endsWith(page.path) ? ' aria-current="page"' : ''
@@ -182,6 +248,7 @@ const generateModal = () => {
               <p class="field__error" id="popupDistrictError" role="alert"></p>
             </div>
           </div>
+          <p class="form-status" id="popupStatus" role="alert"></p>
           <button class="btn" type="submit">Отправить</button>
         </form>
 
@@ -201,8 +268,9 @@ const initModal = () => {
   let lastFocused = null
 
   const validation = setupValidation(form, {
-    onSuccess: (data) => {
-      console.log('Регистрация трибута:', data)
+    onSuccess: async (data) => {
+      const sent = await submitToTelegram('Регистрация трибута (модальное окно)', data, form)
+      if (!sent) return
       successText.textContent = `Готово, ${data.name.trim()}! Вы записаны от дистрикта ${data.district}.`
       form.hidden = true
       success.hidden = false
@@ -213,6 +281,7 @@ const initModal = () => {
   const open = () => {
     lastFocused = document.activeElement
     validation.reset()
+    document.getElementById('popupStatus').textContent = ''
     success.hidden = true
     form.hidden = false
     popup.inert = false
